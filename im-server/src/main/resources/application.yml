@@ -1,0 +1,176 @@
+# ==================== 服务器配置 ====================
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  tomcat:
+    uri-encoding: UTF-8
+    max-threads: 200
+    accept-count: 100
+
+# ==================== Spring配置 ====================
+spring:
+  application:
+    name: im-server
+  
+  # 环境配置
+  profiles:
+    active: dev
+  
+  # Jackson JSON配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+      fail-on-empty-beans: false
+    deserialization:
+      fail-on-unknown-properties: false
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
+
+  # ==================== 数据库配置 ====================
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/im_db?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: your_password
+    # HikariCP连接池配置
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+      pool-name: IMHikariCP
+
+  # ==================== Redis配置 ====================
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      database: 0
+      timeout: 10000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-wait: -1ms
+          max-idle: 8
+          min-idle: 0
+
+# ==================== MyBatis-Plus配置 ====================
+mybatis-plus:
+  # Mapper XML文件位置
+  mapper-locations: classpath*:/mapper/**/*.xml
+  # 实体类扫描路径
+  type-aliases-package: com.im.server.entity
+  # 配置
+  configuration:
+    # 开启驼峰命名转换
+    map-underscore-to-camel-case: true
+    # 日志输出
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 二级缓存
+    cache-enabled: false
+    # 懒加载
+    lazy-loading-enabled: true
+  # 全局配置
+  global-config:
+    # 数据库配置
+    db-config:
+      # 主键类型（AUTO自增，ASSIGN_ID雪花算法）
+      id-type: ASSIGN_ID
+      # 表名前缀
+      table-prefix: t_
+      # 逻辑删除字段
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      # 字段策略
+      insert-strategy: not_null
+      update-strategy: not_null
+    # 关闭Banner
+    banner: false
+
+# ==================== JWT配置 ====================
+jwt:
+  # 密钥（请修改为随机生成的密钥）
+  secret: your-secret-key-at-least-256-bits-long-for-hs256-algorithm
+  # 过期时间（毫秒）- 7天
+  expiration: 604800000
+  # Token前缀
+  header: Authorization
+  # Token前缀字符串
+  prefix: Bearer 
+
+# ==================== Knife4j接口文档配置 ====================
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+    swagger-model-name: IM即时通讯系统API
+    enable-version: false
+    enable-reload-cache-parameter: false
+    enable-after-script: true
+    enable-filter-multipart-apis: false
+    enable-filter-multipart-apis-method: POST,PUT,PATCH
+    enable-request-cache: true
+    enable-host: false
+    enable-host-text: localhost:8080
+    enable-home-custom: true
+    home-custom-path: classpath:markdown/home.md
+    enable-search: true
+    enable-footer: false
+    enable-footer-custom: true
+    footer-custom-content: IM即时通讯系统 | Copyright © 2024
+
+# ==================== Swagger配置 ====================
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'IM系统接口'
+      paths-to-match: '/**'
+      packages-to-scan: com.im.server.controller
+
+# ==================== 日志配置 ====================
+logging:
+  level:
+    root: info
+    com.im.server: debug
+    org.springframework: warn
+    org.mybatis: debug
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'
+    file: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'
+  file:
+    name: logs/im-server.log
+    max-size: 10MB
+    max-history: 30
+
+# ==================== 应用自定义配置 ====================
+app:
+  # 跨域配置
+  cors:
+    allowed-origins: '*'
+    allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+    allowed-headers: '*'
+    max-age: 3600
+  # 文件存储路径
+  file:
+    upload-path: /data/im/upload/
+    download-path: /data/im/download/
+  # WebSocket配置
+  websocket:
+    path: /ws
+    max-connections: 10000

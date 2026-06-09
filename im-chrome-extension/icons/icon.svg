@@ -1,0 +1,12 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="64" fill="url(#purpleGrad)"/>
+  <path d="M88 28H40c-6.6 0-12 5.4-12 12v48l8-8h52c6.6 0 12-5.4 12-12V40c0-6.6-5.4-12-12-12zm0 60H52l-4 4V40h40v48z" fill="white"/>
+  <rect x="40" y="56" width="36" height="8" rx="4" fill="white" opacity="0.9"/>
+  <rect x="40" y="68" width="24" height="8" rx="4" fill="white" opacity="0.7"/>
+</svg>

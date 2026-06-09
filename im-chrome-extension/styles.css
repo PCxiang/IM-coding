@@ -1,0 +1,143 @@
+/**
+ * IM客服助手 - 注入样式
+ * 注意：由于使用Shadow DOM，这些样式主要作为备用或全局样式
+ */
+
+/* 全局重置（如果需要） */
+#im-chat-root {
+    all: initial;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* 防止与页面样式冲突 */
+#im-chat-root *,
+#im-chat-root *::before,
+#im-chat-root *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 动画关键帧 */
+@keyframes im-fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes im-scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes im-slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes im-pulse {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    50% {
+        box-shadow: 0 4px 25px rgba(102, 126, 234, 0.7);
+    }
+}
+
+@keyframes im-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* 辅助类 */
+.im-hidden {
+    display: none !important;
+}
+
+.im-visible {
+    display: block !important;
+}
+
+/* 响应式设计（如果需要） */
+@media (max-width: 768px) {
+    .im-chat-window {
+        width: 100% !important;
+        height: 100% !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        border-radius: 0 !important;
+    }
+
+    .im-float-button {
+        right: 16px !important;
+        bottom: 16px !important;
+    }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+    .im-action-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .im-float-button {
+        width: 64px;
+        height: 64px;
+    }
+}
+
+/* 深色模式支持（可选） */
+@media (prefers-color-scheme: dark) {
+    .im-chat-window {
+        background: #1a1a1a;
+    }
+
+    .im-chat-body {
+        background: #2d2d2d;
+    }
+
+    .im-message.received {
+        background: #3d3d3d;
+        color: #fff;
+    }
+
+    .im-chat-footer {
+        background: #2d2d2d;
+        border-color: #404040;
+    }
+
+    .im-input {
+        background: #3d3d3d;
+        color: #fff;
+        border-color: #555;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    #im-chat-root {
+        display: none !important;
+    }
+}

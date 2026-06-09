@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IM客服助手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 320px;
+            min-height: 400px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+
+        .popup-container {
+            padding: 20px;
+        }
+
+        /* 头部区域 */
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 12px;
+        }
+
+        /* 用户信息卡片 */
+        .user-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .user-details {
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .user-status {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ccc;
+        }
+
+        .status-dot.online {
+            background: #52c41a;
+        }
+
+        .status-dot.offline {
+            background: #ff4d4f;
+        }
+
+        /* 登录表单 */
+        .login-form {
+            display: none;
+        }
+
+        .login-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: #ff4d4f;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ff7875;
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        /* 统计信息 */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* 快捷操作 */
+        .quick-actions {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .quick-actions h3 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .action-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .action-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-item:hover {
+            background: #e9ecef;
+            transform: translateX(4px);
+        }
+
+        .action-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .action-text {
+            flex: 1;
+        }
+
+        .action-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .action-desc {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* 设置区域 */
+        .settings {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .settings h3 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .setting-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-label {
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* 开关样式 */
+        .toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .toggle.active::after {
+            transform: translateX(20px);
+        }
+
+        /* 底部信息 */
+        .footer {
+            text-align: center;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 11px;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* 隐藏类 */
+        .hidden {
+            display: none !important;
+        }
+
+        /* 加载动画 */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: white;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="popup-container">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>🎯 IM客服助手</h1>
+            <p>物流TMS系统即时通讯工具 v1.0.0</p>
+        </div>
+
+        <!-- 加载状态 -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>加载中...</p>
+        </div>
+
+        <!-- 已登录状态 -->
+        <div id="loggedInView" class="hidden">
+            <!-- 用户信息卡片 -->
+            <div class="user-card">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">👤</div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">用户</div>
+                        <div class="user-status">
+                            <span class="status-dot online" id="statusDot"></span>
+                            <span id="statusText">在线</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-danger" id="logoutBtn">退出登录</button>
+            </div>
+
+            <!-- 统计信息 -->
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="unreadCount">0</div>
+                    <div class="stat-label">未读消息</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="onlineCount">0</div>
+                    <div class="stat-label">在线联系人</div>
+                </div>
+            </div>
+
+            <!-- 快捷操作 -->
+            <div class="quick-actions">
+                <h3>⚡ 快捷操作</h3>
+                <div class="action-list">
+                    <div class="action-item" id="openChatBtn">
+                        <div class="action-icon">💬</div>
+                        <div class="action-text">
+                            <div class="action-title">打开聊天窗口</div>
+                            <div class="action-desc">在TMS页面显示客服入口</div>
+                        </div>
+                    </div>
+                    <div class="action-item" id="viewHistoryBtn">
+                        <div class="action-icon">📋</div>
+                        <div class="action-text">
+                            <div class="action-title">消息历史</div>
+                            <div class="action-desc">查看最近的聊天记录</div>
+                        </div>
+                    </div>
+                    <div class="action-item" id="contactListBtn">
+                        <div class="action-icon">👥</div>
+                        <div class="action-text">
+                            <div class="action-title">联系人列表</div>
+                            <div class="action-desc">管理我的好友和群组</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 设置 -->
+            <div class="settings">
+                <h3>⚙️ 基本设置</h3>
+                <div class="setting-item">
+                    <span class="setting-label">消息通知</span>
+                    <div class="toggle active" id="notifyToggle" data-setting="notifications"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">声音提示</span>
+                    <div class="toggle active" id="soundToggle" data-setting="sound"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">自动登录</span>
+                    <div class="toggle" id="autoLoginToggle" data-setting="autoLogin"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 未登录状态 -->
+        <div id="loggedOutView" class="hidden">
+            <div class="user-card">
+                <div class="login-form active">
+                    <div class="form-group">
+                        <label>用户名 / 手机号</label>
+                        <input type="text" id="username" placeholder="请输入用户名或手机号" />
+                    </div>
+                    <div class="form-group">
+                        <label>密码</label>
+                        <input type="password" id="password" placeholder="请输入密码" />
+                    </div>
+                    <button class="btn btn-primary" id="loginBtn">登录</button>
+                    <button class="btn btn-secondary" id="registerBtn">注册账号</button>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h3>💡 温馨提示</h3>
+                <div class="action-list">
+                    <div class="action-item">
+                        <div class="action-icon">🔒</div>
+                        <div class="action-text">
+                            <div class="action-title">安全可靠</div>
+                            <div class="action-desc">数据传输加密，保护隐私</div>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-icon">⚡</div>
+                        <div class="action-text">
+                            <div class="action-title">实时通讯</div>
+                            <div class="action-desc">消息秒达，无需等待</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            <p>© 2024 IM客服助手 | <a href="#">帮助文档</a> | <a href="#">关于我们</a></p>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
